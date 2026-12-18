@@ -3,11 +3,13 @@
 A tiny native macOS menu bar app to control your [Solidtime](https://www.solidtime.io) timer.
 
 - Start a timer with a description and a project
-- See the running time right in the menu bar (h:mm, with seconds when the menu is open)
+- Focus sessions: pick a duration (15, 25, 45, 60 or 90 min) and the timer stops by itself at the end, with a sound and a notification
+- While a timer runs, a green neon line fills the bottom of the menu bar smoothly, with a bold countdown centered in the menu bar
+- See the remaining (focus) or elapsed time in the menu bar and in a large progress bar inside the menu
 - Stop it in one click
 - Restart one of your recent entries (same description, project and tags)
 - Stays in sync with the web app (checks the running timer every 30 s, and reloads everything when you open the menu)
-- Lightweight: no CPU use when no timer is running, one redraw per minute when one is, about 20 MB of memory
+- Lightweight: no CPU use when no timer is running; while one runs, the countdown updates once per second and the progress is animated by macOS (Core Animation), so CPU stays near 0 %
 
 Works with Solidtime Cloud and with self-hosted instances. It's a single Swift file with no dependencies. It talks to the Solidtime REST API using a personal API token.
 
