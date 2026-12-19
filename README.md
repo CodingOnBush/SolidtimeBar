@@ -15,12 +15,20 @@ Works with Solidtime Cloud and with self-hosted instances. It's a single Swift f
 
 > The interface is in French for now. Translations are welcome.
 
+## Install with Homebrew
+
+```bash
+brew install --cask codingonbush/tap/solidtimebar
+```
+
+The app is installed in `/Applications`. Launch it from Spotlight or Launchpad; a timer icon appears in the menu bar. To update: `brew upgrade --cask solidtimebar`.
+
 ## Requirements
 
 - macOS 14 (Sonoma) or later
-- Xcode or the Xcode Command Line Tools (`xcode-select --install`)
+- To build from source: Xcode or the Xcode Command Line Tools (`xcode-select --install`)
 
-## Build and run
+## Build from source
 
 ```bash
 git clone https://github.com/CodingOnBush/SolidtimeBar.git
@@ -51,7 +59,11 @@ See the [Solidtime self-hosting guide](https://docs.solidtime.io/self-hosting/gu
 ## Notes
 
 - The URL and token are stored in the app's user defaults (`~/Library/Preferences/local.solidtimebar.plist`), not in the Keychain.
-- The app is ad-hoc signed by `build.sh`, so it only runs on the Mac where you built it unless you sign it yourself.
+- The app is ad-hoc signed by `build.sh` and is not notarized. The Homebrew cask removes the quarantine flag so Gatekeeper lets it open. If you download the zip from the releases page by hand, run `xattr -dr com.apple.quarantine /Applications/SolidtimeBar.app` once.
+
+## Releasing
+
+Push a tag such as `v1.1.0`. The `Release` workflow builds a universal app (Apple Silicon + Intel), publishes `SolidtimeBar.zip` as a GitHub release and updates the cask in [CodingOnBush/homebrew-tap](https://github.com/CodingOnBush/homebrew-tap). It needs a `HOMEBREW_TAP_TOKEN` secret with write access to that repository.
 - This project is not affiliated with Solidtime.
 
 ## License

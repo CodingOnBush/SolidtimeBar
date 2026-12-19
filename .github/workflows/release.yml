@@ -1,0 +1,55 @@
+name: Release
+
+# Pousser un tag vX.Y.Z : build universel, release GitHub avec SolidtimeBar.zip,
+# puis mise à jour du cask dans CodingOnBush/homebrew-tap.
+# Secret requis : HOMEBREW_TAP_TOKEN (token avec droit d'écriture "Contents" sur CodingOnBush/homebrew-tap).
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          VERSION="${TAG#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          ./build.sh "$VERSION"
+          echo "SHA256=$(shasum -a 256 SolidtimeBar.zip | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" SolidtimeBar.zip --clobber
+          else
+            gh release create "$TAG" SolidtimeBar.zip --title "$TAG" --generate-notes
+          fi
+
+      - name: Checkout tap
+        uses: actions/checkout@v4
+        with:
+          repository: CodingOnBush/homebrew-tap
+          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          path: tap
+
+      - name: Update cask
+        run: |
+          mkdir -p tap/Casks
+          sed -e "s/__VERSION__/$VERSION/" -e "s/__SHA256__/$SHA256/" -e '1,2d' \
+            homebrew/solidtimebar.rb > tap/Casks/solidtimebar.rb
+          cd tap
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Casks/solidtimebar.rb
+          git diff --cached --quiet || { git commit -m "solidtimebar $VERSION" && git push; }
