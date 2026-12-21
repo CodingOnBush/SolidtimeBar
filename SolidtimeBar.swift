@@ -216,7 +216,7 @@ final class Store: ObservableObject {
             let (projects, entries) = try await (p, e)
             self.projects = projects
             var seen = Set<String>()
-            recent = Array(entries.lazy.filter { e in
+            recent = Array(entries.filter { e in
                 e.end != nil && seen.insert((e.description ?? "") + "|" + (e.project_id ?? "")).inserted
             }.prefix(6))
             error = nil
