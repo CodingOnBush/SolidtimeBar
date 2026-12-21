@@ -9,14 +9,15 @@ cask "solidtimebar" do
   desc "Menu bar app to control your Solidtime timer"
   homepage "https://github.com/CodingOnBush/SolidtimeBar"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "SolidtimeBar.app"
 
   # L'app est signée ad hoc, pas notarisée : on retire la quarantaine pour que Gatekeeper ne la bloque pas.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/SolidtimeBar.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/SolidtimeBar.app"],
+        writable_paths: ["{{appdir}}/SolidtimeBar.app"]
   end
 
   uninstall quit: "local.solidtimebar"
