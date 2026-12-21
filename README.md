@@ -61,6 +61,10 @@ See the [Solidtime self-hosting guide](https://docs.solidtime.io/self-hosting/gu
 - The URL and token are stored in the app's user defaults (`~/Library/Preferences/local.solidtimebar.plist`), not in the Keychain.
 - The app is ad-hoc signed by `build.sh` and is not notarized. The Homebrew cask removes the quarantine flag so Gatekeeper lets it open. If you download the zip from the releases page by hand, run `xattr -dr com.apple.quarantine /Applications/SolidtimeBar.app` once.
 
+## Icon
+
+The icon is drawn in code by `icon/make-icon.swift`. After changing it, run `swift icon/make-icon.swift` to regenerate `icon/AppIcon.icns` (and the `icon/AppIcon.png` preview), then commit both.
+
 ## Releasing
 
 Push a tag such as `v1.1.0`. The `Release` workflow builds a universal app (Apple Silicon + Intel), publishes `SolidtimeBar.zip` as a GitHub release and updates the cask in [CodingOnBush/homebrew-tap](https://github.com/CodingOnBush/homebrew-tap). It needs a `HOMEBREW_TAP_TOKEN` secret with write access to that repository.

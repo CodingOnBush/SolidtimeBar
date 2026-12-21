@@ -11,7 +11,8 @@ BUILD_DIR=$(mktemp -d)
 trap 'rm -rf "$BUILD_DIR"' EXIT
 
 rm -rf $APP SolidtimeBar.zip
-mkdir -p $APP/Contents/MacOS
+mkdir -p $APP/Contents/MacOS $APP/Contents/Resources
+cp icon/AppIcon.icns $APP/Contents/Resources/AppIcon.icns
 for ARCH in arm64 x86_64; do
   swiftc -O -parse-as-library -target "$ARCH-apple-macos14" SolidtimeBar.swift -o "$BUILD_DIR/SolidtimeBar-$ARCH"
 done
@@ -25,6 +26,7 @@ cat > $APP/Contents/Info.plist <<EOF
   <key>CFBundleDisplayName</key><string>SolidtimeBar</string>
   <key>CFBundleIdentifier</key><string>local.solidtimebar</string>
   <key>CFBundleExecutable</key><string>SolidtimeBar</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>CFBundleVersion</key><string>$VERSION</string>
